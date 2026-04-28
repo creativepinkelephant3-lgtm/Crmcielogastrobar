@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRM Comercial El Cielo 360</title>
+  <style>
+    :root {
+      --bg: #f5f1ea;
+      --card: #ffffff;
+      --primary: #7a1f1f;
+      --primary-dark: #4c1010;
+      --gold: #c69a42;
+      --text: #222222;
+      --muted: #6b6b6b;
+      --border: #e5ded3;
+      --success: #167a4a;
+      --warning: #b26b00;
+      --danger: #a11d1d;
+      --shadow: 0 12px 30px rgba(0,0,0,.08);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #f8f2e8 0%, #fff 55%, #f2e6d2 100%);
+      color: var(--text);
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 28px 18px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(26px, 4vw, 42px);
+      letter-spacing: .5px;
+    }
+
+    header p {
+      margin: 10px auto 0;
+      max-width: 850px;
+      color: #f5e8d3;
+      line-height: 1.5;
+    }
+
+    main {
+      width: min(1760px, calc(100vw - 24px));
+      margin: 24px auto 50px;
+    }
+
+    .grid-kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi small {
+      display: block;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .kpi strong {
+      font-size: 28px;
+      color: var(--primary);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(300px, 370px) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+      width: 100%;
+    }
+
+    .layout > * {
+      min-width: 0;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .card h2 {
+      margin: 0 0 16px;
+      color: var(--primary-dark);
+      font-size: 22px;
+    }
+
+    .section-title {
+      grid-column: 1 / -1;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 18px 0 2px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      text-transform: uppercase;
+      letter-spacing: .6px;
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #383838;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 14px;
+      outline: none;
+      background: #fffdf9;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(198,154,66,.18);
+    }
+
+    textarea {
+      min-height: 85px;
+      resize: vertical;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    .actions {
+      grid-column: 1 / -1;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-weight: 800;
+      font-size: 14px;
+      transition: transform .15s ease, opacity .15s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      opacity: .95;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: #efe4d4;
+      color: var(--primary-dark);
+    }
+
+    .btn-danger {
+      background: #f4d8d8;
+      color: var(--danger);
+      display: none;
+    }
+
+    .tools {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+      align-items: end;
+    }
+
+    .tools input,
+    .tools select {
+      max-width: none;
+      min-width: 0;
+    }
+
+    .tools button {
+      width: 100%;
+      white-space: nowrap;
+    }
+
+    .filter-date {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      max-width: none;
+      min-width: 0;
+    }
+
+    .filter-date input {
+      max-width: none;
+    }
+
+    .table-wrap {
+      width: 100%;
+      max-width: 100%;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-height: 680px;
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 1200px;
+    }
+
+    thead {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--primary-dark);
+      color: #fff;
+    }
+
+    th, td {
+      padding: 10px 9px;
+      border-bottom: 1px solid #eee5d9;
+      text-align: left;
+      vertical-align: top;
+      white-space: nowrap;
+    }
+
+    tbody tr:hover {
+      background: #fff8ed;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .badge.success { background: #dff4e9; color: var(--success); }
+    .badge.warning { background: #fff0d4; color: var(--warning); }
+    .badge.danger { background: #f8dddd; color: var(--danger); }
+    .badge.neutral { background: #eee; color: #555; }
+
+    .mini-actions button {
+      padding: 7px 10px;
+      font-size: 12px;
+      margin-right: 4px;
+    }
+
+    .note {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 1400px) {
+      main {
+        width: min(1760px, calc(100vw - 32px));
+      }
+    }
+
+    @media (max-width: 1180px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .grid-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 620px) {
+      main {
+        width: calc(100vw - 12px);
+        margin: 16px auto 36px;
+      }
+
+      header {
+        padding: 22px 12px;
+      }
+
+      .card {
+        padding: 16px;
+      }
+
+      form {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-kpis {
+        grid-template-columns: 1fr;
+      }
+
+      .tools {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>CRM Comercial El Cielo 360</h1>
+    <p>Formulario rápido para registrar leads, validar campañas de Meta Ads y medir contactabilidad, cierres, calidad del lead e ingresos por core.</p>
+  </header>
+
+  <main>
+    <section class="grid-kpis" aria-label="Indicadores comerciales">
+      <div class="kpi"><small>Total leads</small><strong id="kpiTotal">0</strong></div>
+      <div class="kpi"><small>Contactabilidad</small><strong id="kpiContactabilidad">0%</strong></div>
+      <div class="kpi"><small>Cierre general</small><strong id="kpiCierreValido">0%</strong></div>
+      <div class="kpi"><small>Ventas generadas</small><strong id="kpiVentas">$0</strong></div>
+    </section>
+
+    <section class="layout">
+      <div class="card">
+        <h2>Registrar lead</h2>
+        <form id="leadForm">
+          <div class="section-title">1. Datos de control</div>
+
+          <label>Fecha de ingreso del lead
+            <input type="date" name="fechaIngreso" required />
+          </label>
+
+          <label>Fecha de gestión comercial
+            <input type="date" name="fechaGestion" required />
+          </label>
+
+          <label>Comercial responsable
+            <input type="text" name="comercial" placeholder="Nombre del comercial" required />
+          </label>
+
+          <label>Core / línea de negocio
+            <select name="core" id="core" required>
+              <option value="">Seleccionar</option>
+              <option>El Cielo Gastro Bar</option>
+              <option>El Cielo Express</option>
+              <option>Piscina Sarita Club</option>
+            </select>
+          </label>
+
+          <label>Fuente del lead
+            <select name="fuente" required>
+              <option value="">Seleccionar</option>
+              <option>Meta Ads</option>
+              <option>Instagram orgánico</option>
+              <option>Facebook orgánico</option>
+              <option>WhatsApp directo</option>
+              <option>Referido</option>
+              <option>Cliente antiguo</option>
+              <option>Google</option>
+              <option>Otro</option>
+            </select>
+          </label>
+
+          <label>Canal de ingreso
+            <select name="canalIngreso" required>
+              <option value="">Seleccionar</option>
+              <option>WhatsApp</option>
+              <option>Formulario de Meta</option>
+              <option>Instagram DM</option>
+              <option>Facebook Messenger</option>
+              <option>Llamada</option>
+              <option>Comentario en publicación</option>
+              <option>Otro</option>
+            </select>
+          </label>
+
+          <label>Campaña Meta Ads
+            <input type="text" name="campanaMeta" placeholder="Ej: Tráfico WhatsApp - Abril" />
+          </label>
+
+          <label>ID Lead Meta / referencia
+            <input type="text" name="idMeta" placeholder="Opcional" />
+          </label>
+
+          <div class="section-title">2. Datos del cliente</div>
+
+          <label>Nombre del cliente
+            <input type="text" name="nombreCliente" placeholder="Nombre y apellido" required />
+          </label>
+
+          <label>Número de WhatsApp
+            <input type="tel" name="whatsapp" placeholder="Ej: 3001234567" required />
+          </label>
+
+          <label>Ciudad / municipio
+            <input type="text" name="ciudad" placeholder="Ej: Bogotá" required />
+          </label>
+
+          <label>Barrio o zona
+            <input type="text" name="zona" placeholder="Opcional" />
+          </label>
+
+          <label>Tipo de cliente
+            <select name="tipoCliente" required>
+              <option value="">Seleccionar</option>
+              <option>Persona natural</option>
+              <option>Empresa</option>
+              <option>Familia</option>
+              <option>Grupo de amigos</option>
+              <option>Evento infantil</option>
+              <option>Otro</option>
+            </select>
+          </label>
+
+          <label>Servicio de interés
+            <select name="servicioInteres" id="servicioInteres" required>
+              <option value="">Primero selecciona un core</option>
+            </select>
+          </label>
+
+          <label>Fecha tentativa del servicio
+            <input type="date" name="fechaServicio" />
+          </label>
+
+          <label>Número de personas
+            <input type="number" name="numeroPersonas" min="0" placeholder="Ej: 20" />
+          </label>
+
+          <label>Presupuesto aproximado
+            <input type="number" name="presupuesto" min="0" placeholder="Ej: 500000" />
+          </label>
+
+          <div class="section-title">3. Gestión comercial</div>
+
+          <label>¿El cliente fue contactado?
+            <select name="contactado" required>
+              <option value="">Seleccionar</option>
+              <option>Sí</option>
+              <option>No</option>
+            </select>
+          </label>
+
+          <label>Estado de contactabilidad
+            <select name="estadoContactabilidad" required>
+              <option value="">Seleccionar</option>
+              <option>Contactado</option>
+              <option>No contesta</option>
+              <option>WhatsApp enviado sin respuesta</option>
+              <option>Número errado</option>
+              <option>Cliente duplicado</option>
+              <option>Cliente no válido</option>
+              <option>En seguimiento</option>
+              <option>Recontactar después</option>
+            </select>
+          </label>
+
+          <label>Número de intentos de contacto
+            <input type="number" name="intentosContacto" min="0" value="1" required />
+          </label>
+
+          <label>Medio usado para contactar
+            <select name="medioContacto" required>
+              <option value="">Seleccionar</option>
+              <option>WhatsApp</option>
+              <option>Llamada</option>
+              <option>Instagram DM</option>
+              <option>Messenger</option>
+              <option>Correo</option>
+              <option>Otro</option>
+            </select>
+          </label>
+
+          <label>¿Respondió el cliente?
+            <select name="respondio" required>
+              <option value="">Seleccionar</option>
+              <option>Sí</option>
+              <option>No</option>
+            </select>
+          </label>
+
+          <label>Nivel de interés
+            <select name="nivelInteres" required>
+              <option value="">Seleccionar</option>
+              <option>Alto</option>
+              <option>Medio</option>
+              <option>Bajo</option>
+              <option>Solo preguntó precio</option>
+              <option>No está interesado</option>
+              <option>Está comparando opciones</option>
+              <option>No aplica</option>
+            </select>
+          </label>
+
+          <label>¿Se envió información o cotización?
+            <select name="cotizacionEnviada" required>
+              <option value="">Seleccionar</option>
+              <option>Sí</option>
+              <option>No</option>
+            </select>
+          </label>
+
+          <label>Fecha próximo seguimiento
+            <input type="date" name="fechaSeguimiento" />
+          </label>
+
+          <div class="section-title">4. Resultado comercial</div>
+
+          <label>Estado final del lead
+            <select name="estadoFinal" required>
+                          <option>Venta</option>
+              <option>Nuevo</option>
+              <option>Contactado</option>
+              <option>En conversación</option>
+              <option>Cotizado</option>
+              <option>Reservado</option>
+              <option>No venta</option>
+              <option>No contactado</option>
+              <option>No válido</option>
+              <option>Duplicado</option>
+            </select>
+          </label>
+
+          <label>¿Se generó reserva?
+            <select name="reservaGenerada" required>
+              <option value="">Seleccionar</option>
+              <option>Sí</option>
+              <option>No</option>
+            </select>
+          </label>
+
+          <label>¿Se recibió abono?
+            <select name="abonoRecibido">
+              <option value="">Seleccionar</option>
+              <option>Sí</option>
+              <option>No</option>
+            </select>
+          </label>
+
+          <label>Valor del abono
+            <input type="number" name="valorAbono" min="0" placeholder="Ej: 100000" />
+          </label>
+
+          <label>Valor cotizado
+            <input type="number" name="valorCotizado" min="0" placeholder="Ej: 800000" />
+          </label>
+
+          <label>Valor vendido / cierre real
+            <input type="number" name="valorVendido" min="0" placeholder="Solo si cerró" />
+          </label>
+
+          <label>Método de pago
+            <select name="metodoPago">
+              <option value="">Seleccionar</option>
+              <option>Efectivo</option>
+              <option>Transferencia</option>
+              <option>Nequi / Daviplata</option>
+              <option>Tarjeta</option>
+              <option>Mixto</option>
+              <option>No aplica</option>
+            </select>
+          </label>
+
+          <label>Motivo de no cierre
+            <select name="motivoNoCierre">
+              <option value="">No aplica</option>
+              <option>Precio alto</option>
+              <option>No volvió a responder</option>
+              <option>Solo estaba cotizando</option>
+              <option>Fecha no disponible</option>
+              <option>Capacidad no disponible</option>
+              <option>Servicio no correspondía</option>
+              <option>Fuera de zona</option>
+              <option>Cliente duplicado</option>
+              <option>Número errado</option>
+              <option>No era el público objetivo</option>
+              <option>Otro</option>
+            </select>
+          </label>
+
+          <div class="actions">
+            <button class="btn-primary" type="submit">Guardar lead</button>
+            <button class="btn-secondary" type="reset">Limpiar formulario</button>
+            <button class="btn-danger" type="button" id="btnClearAll">Borrar toda la base</button>
+          </div>
+        </form>
+
+        <p class="note"><strong>Nota:</strong> Toda la informacion sumisnitrsada es por parte del cliente para analisis validacion de resultados.</p>
+      </div>
+
+      <div class="card">
+        <h2>Base de leads</h2>
+
+        <div class="tools">
+          <input type="search" id="searchInput" placeholder="Buscar cliente, WhatsApp o campaña" />
+          <select id="filterCore">
+            <option value="">Todos los cores</option>
+            <option>El Cielo Gastro Bar</option>
+            <option>El Cielo Express</option>
+            <option>Piscina Sarita Club</option>
+          </select>
+          <select id="filterEstado">
+            <option value="">Todos los estados</option>
+            <option>Nuevo</option>
+            <option>Contactado</option>
+            <option>En conversación</option>
+            <option>Cotizado</option>
+            <option>Reservado</option>
+            <option>Cerrado ganado</option>
+            <option>Cerrado perdido</option>
+            <option>No contactado</option>
+            <option>No válido</option>
+            <option>Duplicado</option>
+          </select>
+          <label class="filter-date">Desde gestión
+            <input type="date" id="filterFechaInicio" />
+          </label>
+          <label class="filter-date">Hasta gestión
+            <input type="date" id="filterFechaFin" />
+          </label>
+          <button class="btn-secondary" id="btnClearFilters" type="button">Limpiar filtros</button>
+          <button class="btn-secondary" id="btnExport" type="button">Exportar CSV</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Fecha ingreso</th>
+                <th>Comercial</th>
+                <th>Core</th>
+                <th>Fuente</th>
+                <th>Campaña</th>
+                <th>Cliente</th>
+                <th>WhatsApp</th>
+                <th>Servicio</th>
+                <th>Contactabilidad</th>
+                <th>Estado final</th>
+                <th>Venta</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="leadTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'crm_el_cielo_leads_v1';
+    const SHEET_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbz2UNdLLeB_GUgfarIdcoe_r8w-FTyMu7Y56Zliv394U9JgRFtoZ9TN1CmbF2bqGZRBng/exec';
+    const form = document.getElementById('leadForm');
+    const tbody = document.getElementById('leadTableBody');
+    const coreSelect = document.getElementById('core');
+    const servicioSelect = document.getElementById('servicioInteres');
+    const searchInput = document.getElementById('searchInput');
+    const filterCore = document.getElementById('filterCore');
+    const filterEstado = document.getElementById('filterEstado');
+    const filterFechaInicio = document.getElementById('filterFechaInicio');
+    const filterFechaFin = document.getElementById('filterFechaFin');
+    const btnClearFilters = document.getElementById('btnClearFilters');
+    const btnExport = document.getElementById('btnExport');
+    const btnClearAll = document.getElementById('btnClearAll');
+
+    const serviciosPorCore = {
+      'El Cielo Gastro Bar': [
+        'Reserva de mesa',
+        'Cumpleaños',
+        'Evento infantil',
+        'Evento empresarial',
+        'Cena especial',
+        'Almuerzo familiar',
+        'Celebración de fecha especial',
+        'Otro'
+      ],
+      'El Cielo Express': [
+        'Domicilio',
+        'Pedido para evento',
+        'Pedido empresarial',
+        'Combo familiar',
+        'Almuerzo / comida rápida',
+        'Catering',
+        'Otro'
+      ],
+      'Piscina Sarita Club': [
+        'Pasadía',
+        'Cumpleaños infantil',
+        'Reserva familiar',
+        'Evento privado',
+        'Grupo empresarial',
+        'Celebración especial',
+        'Otro'
+      ]
+    };
+
+    const money = new Intl.NumberFormat('es-CO', {
+      style: 'currency',
+      currency: 'COP',
+      maximumFractionDigits: 0
+    });
+
+    function todayISO() {
+      return new Date().toISOString().split('T')[0];
+    }
+
+    function getLeads() {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    }
+
+    async function sendToGoogleSheets(lead) {
+      const payload = new URLSearchParams();
+      Object.entries(lead).forEach(([key, value]) => {
+        payload.append(key, value ?? '');
+      });
+
+      await fetch(SHEET_WEB_APP_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: payload
+      });
+    }
+
+    function saveLeads(leads) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(leads));
+    }
+
+    function generateId() {
+      const date = new Date();
+      const stamp = date.getFullYear().toString() +
+        String(date.getMonth() + 1).padStart(2, '0') +
+        String(date.getDate()).padStart(2, '0') +
+        String(date.getHours()).padStart(2, '0') +
+        String(date.getMinutes()).padStart(2, '0') +
+        String(date.getSeconds()).padStart(2, '0');
+      return `EC-${stamp}-${Math.floor(Math.random() * 900 + 100)}`;
+    }
+
+    function normalizeNumber(value) {
+      return Number(value || 0);
+    }
+
+    function percent(numerator, denominator) {
+      if (!denominator) return '0%';
+      return `${Math.round((numerator / denominator) * 100)}%`;
+    }
+
+    function badgeClass(value) {
+      if (['Cerrado ganado', 'Reservado', 'Sí', 'Lead calificado', 'Contactado'].includes(value)) return 'success';
+      if (['Cotizado', 'En conversación', 'En seguimiento', 'Nuevo'].includes(value)) return 'warning';
+      if (['Cerrado perdido', 'No válido', 'Duplicado', 'No', 'No contactado'].includes(value)) return 'danger';
+      return 'neutral';
+    }
+
+    function setDefaultDates() {
+      form.elements.fechaIngreso.value = todayISO();
+      form.elements.fechaGestion.value = todayISO();
+    }
+
+    function updateServicios() {
+      const core = coreSelect.value;
+      const servicios = serviciosPorCore[core] || [];
+      servicioSelect.innerHTML = '';
+
+      if (!core) {
+        servicioSelect.innerHTML = '<option value="">Primero selecciona un core</option>';
+        return;
+      }
+
+      servicioSelect.innerHTML = '<option value="">Seleccionar</option>';
+      servicios.forEach(servicio => {
+        const option = document.createElement('option');
+        option.value = servicio;
+        option.textContent = servicio;
+        servicioSelect.appendChild(option);
+      });
+    }
+
+    function getFilteredLeads() {
+      const search = searchInput.value.trim().toLowerCase();
+      const core = filterCore.value;
+      const estado = filterEstado.value;
+      const fechaInicio = filterFechaInicio.value;
+      const fechaFin = filterFechaFin.value;
+
+      return getLeads().filter(lead => {
+        const matchesSearch = !search || [
+          lead.nombreCliente,
+          lead.whatsapp,
+          lead.campanaMeta,
+          lead.comercial,
+          lead.id
+        ].join(' ').toLowerCase().includes(search);
+
+        const matchesCore = !core || lead.core === core;
+        const matchesEstado = !estado || lead.estadoFinal === estado;
+        const fechaGestion = lead.fechaGestion || lead.fechaIngreso || '';
+        const matchesFechaInicio = !fechaInicio || fechaGestion >= fechaInicio;
+        const matchesFechaFin = !fechaFin || fechaGestion <= fechaFin;
+
+        return matchesSearch && matchesCore && matchesEstado && matchesFechaInicio && matchesFechaFin;
+      });
+    }
+
+    function updateKPIs(sourceLeads = getLeads()) {
+      const leads = sourceLeads;
+      const total = leads.length;
+      const contactados = leads.filter(l => l.estadoContactabilidad === 'Contactado' || l.contactado === 'Sí').length;
+      const cerrados = leads.filter(l => l.estadoFinal === 'Cerrado ganado').length;
+      const ventas = leads
+        .filter(l => l.estadoFinal === 'Venta')
+        .reduce((acc, l) => acc + normalizeNumber(l.valorVendido), 0);
+
+      document.getElementById('kpiTotal').textContent = total;
+      document.getElementById('kpiContactabilidad').textContent = percent(contactados, total);
+      document.getElementById('kpiCierreValido').textContent = percent(cerrados, total);
+      document.getElementById('kpiVentas').textContent = money.format(ventas);
+    }
+
+    function renderTable() {
+      const leads = getFilteredLeads();
+      tbody.innerHTML = '';
+
+      if (!leads.length) {
+        tbody.innerHTML = '<tr><td colspan="13">No hay registros todavía.</td></tr>';
+        updateKPIs(leads);
+        return;
+      }
+
+      leads.forEach(lead => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${lead.id}</td>
+          <td>${lead.fechaIngreso || ''}</td>
+          <td>${lead.comercial || ''}</td>
+          <td>${lead.core || ''}</td>
+          <td>${lead.fuente || ''}</td>
+          <td>${lead.campanaMeta || ''}</td>
+          <td>${lead.nombreCliente || ''}</td>
+          <td>${lead.whatsapp || ''}</td>
+          <td>${lead.servicioInteres || ''}</td>
+          <td><span class="badge ${badgeClass(lead.estadoContactabilidad)}">${lead.estadoContactabilidad || 'Sin estado'}</span></td>
+          <td><span class="badge ${badgeClass(lead.estadoFinal)}">${lead.estadoFinal || 'Sin estado'}</span></td>
+          <td>${money.format(normalizeNumber(lead.valorVendido))}</td>
+          <td class="mini-actions">
+            <button class="btn-secondary" type="button" onclick="editLead('${lead.id}')">Editar</button>
+            <button class="btn-danger" type="button" onclick="deleteLead('${lead.id}')">Borrar</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      updateKPIs(leads);
+    }
+
+    function formToObject() {
+      const data = new FormData(form);
+      const lead = Object.fromEntries(data.entries());
+      lead.valorAbono = normalizeNumber(lead.valorAbono);
+      lead.valorCotizado = normalizeNumber(lead.valorCotizado);
+      lead.valorVendido = normalizeNumber(lead.valorVendido);
+      lead.presupuesto = normalizeNumber(lead.presupuesto);
+      lead.numeroPersonas = normalizeNumber(lead.numeroPersonas);
+      lead.intentosContacto = normalizeNumber(lead.intentosContacto);
+      return lead;
+    }
+
+    function objectToForm(lead) {
+      Object.keys(lead).forEach(key => {
+        if (form.elements[key]) form.elements[key].value = lead[key];
+      });
+      updateServicios();
+      if (form.elements.servicioInteres) form.elements.servicioInteres.value = lead.servicioInteres || '';
+    }
+
+    function resetForm() {
+      form.reset();
+      form.dataset.editingId = '';
+      setDefaultDates();
+      updateServicios();
+    }
+
+    function editLead(id) {
+      const leads = getLeads();
+      const lead = leads.find(item => item.id === id);
+      if (!lead) return;
+      form.dataset.editingId = id;
+      objectToForm(lead);
+      window.scrollTo({ top: 220, behavior: 'smooth' });
+    }
+
+    function deleteLead(id) {
+      const confirmed = confirm('¿Seguro que deseas borrar este lead?');
+      if (!confirmed) return;
+      const leads = getLeads().filter(item => item.id !== id);
+      saveLeads(leads);
+      renderTable();
+    }
+
+    function exportCSV() {
+      const leads = getFilteredLeads();
+      if (!leads.length) {
+        alert('No hay registros para exportar.');
+        return;
+      }
+
+      const headers = [
+        'ID Lead', 'Fecha ingreso lead', 'Fecha gestión', 'Comercial', 'Core', 'Fuente',
+        'Canal ingreso', 'Campaña Meta', 'ID Meta', 'Nombre cliente', 'WhatsApp', 'Ciudad',
+        'Zona', 'Tipo cliente', 'Servicio interés', 'Fecha servicio', 'Número personas',
+        'Presupuesto', 'Contactado', 'Estado contactabilidad', 'Intentos contacto',
+        'Medio contacto', 'Respondió', 'Nivel interés', 'Cotización enviada',
+        'Fecha seguimiento', 'Estado final', 'Reserva generada', 'Abono recibido',
+        'Valor abono', 'Valor cotizado', 'Valor vendido', 'Método pago', 'Motivo no cierre',
+      ];
+
+      const keys = [
+        'id', 'fechaIngreso', 'fechaGestion', 'comercial', 'core', 'fuente',
+        'canalIngreso', 'campanaMeta', 'idMeta', 'nombreCliente', 'whatsapp', 'ciudad',
+        'zona', 'tipoCliente', 'servicioInteres', 'fechaServicio', 'numeroPersonas',
+        'presupuesto', 'contactado', 'estadoContactabilidad', 'intentosContacto',
+        'medioContacto', 'respondio', 'nivelInteres', 'cotizacionEnviada',
+        'fechaSeguimiento', 'estadoFinal', 'reservaGenerada', 'abonoRecibido',
+        'valorAbono', 'valorCotizado', 'valorVendido', 'metodoPago', 'motivoNoCierre',
+      ];
+
+      const escapeCSV = value => {
+        const stringValue = String(value ?? '');
+        return `"${stringValue.replaceAll('"', '""')}"`;
+      };
+
+      const rows = leads.map(lead => keys.map(key => escapeCSV(lead[key])).join(';'));
+      const csv = '\ufeff' + [headers.join(';'), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `CRM_El_Cielo_Leads_${todayISO()}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+
+      const leads = getLeads();
+      const editingId = form.dataset.editingId;
+      const lead = formToObject();
+
+      if (editingId) {
+        const index = leads.findIndex(item => item.id === editingId);
+        if (index !== -1) {
+          lead.id = editingId;
+          lead.fechaRegistroSistema = leads[index].fechaRegistroSistema || new Date().toISOString();
+          lead.fechaActualizacionSistema = new Date().toISOString();
+          leads[index] = lead;
+        }
+      } else {
+        lead.id = generateId();
+        lead.fechaRegistroSistema = new Date().toISOString();
+        lead.fechaActualizacionSistema = new Date().toISOString();
+        leads.unshift(lead);
+      }
+
+      saveLeads(leads);
+
+      try {
+        await sendToGoogleSheets(lead);
+        alert('Lead guardado correctamente. Revisa tu Google Sheets para confirmar el registro.');
+      } catch (error) {
+        console.error(error);
+        alert('El lead quedó guardado localmente, pero no se pudo enviar a Google Sheets.');
+      }
+
+      resetForm();
+      renderTable();
+    });
+
+    form.addEventListener('reset', () => {
+      setTimeout(resetForm, 0);
+    });
+
+    coreSelect.addEventListener('change', updateServicios);
+    searchInput.addEventListener('input', renderTable);
+    filterCore.addEventListener('change', renderTable);
+    filterEstado.addEventListener('change', renderTable);
+    filterFechaInicio.addEventListener('change', renderTable);
+    filterFechaFin.addEventListener('change', renderTable);
+
+    btnClearFilters.addEventListener('click', () => {
+      searchInput.value = '';
+      filterCore.value = '';
+      filterEstado.value = '';
+      filterFechaInicio.value = '';
+      filterFechaFin.value = '';
+      renderTable();
+    });
+
+    btnExport.addEventListener('click', exportCSV);
+
+    btnClearAll.addEventListener('click', () => {
+      const confirmed = confirm('Esto borrará toda la base guardada en este navegador. ¿Deseas continuar?');
+      if (!confirmed) return;
+      localStorage.removeItem(STORAGE_KEY);
+      resetForm();
+      renderTable();
+    });
+
+    setDefaultDates();
+    updateServicios();
+    renderTable();
+  </script>
+</body>
+</html>
